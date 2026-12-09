@@ -7,7 +7,7 @@ Unity와 Photon PUN으로 만든 2인 협동 3D 멀티플레이 플랫폼 게임
 ## 목차
 
 - [프로젝트 개요](#프로젝트-개요)
-- [담당 범위](#담당-범위)
+- [팀 구성과 역할](#팀-구성과-역할)
 - [사용 기술](#사용-기술)
 - [클래스 구조 UML](#클래스-구조-uml)
 - [기능 상세](#기능-상세)
@@ -17,7 +17,7 @@ Unity와 Photon PUN으로 만든 2인 협동 3D 멀티플레이 플랫폼 게임
 
 | 항목 | 내용 |
 | --- | --- |
-| 개발 형태 | 팀 프로젝트 — 프로그래머 4명 (코드의 `@author` 표기 기준) |
+| 개발 형태 | 팀 프로젝트 — 프로그래머 4명 |
 | 내 역할 | 플레이어(이동·입력·카메라·그래플링 훅), 아이템, 공통 매니저, 발사체 풀, 2인 협동 차량 |
 | 담당 개발자 | 유원석 (You Won Sock) |
 | GitHub | [youwonsock](https://github.com/youwonsock) |
@@ -26,7 +26,7 @@ Unity와 Photon PUN으로 만든 2인 협동 3D 멀티플레이 플랫폼 게임
 | 프로젝트 목적 | 두 플레이어의 역할 분담과 협동 기믹을 중심으로 한 온라인 플랫폼 게임 구현 |
 | 장르 | 3D Multiplayer Platformer |
 | 개발 언어 / 엔진 | C# / Unity |
-| 주요 기술 | Photon PUN, Unity Input System, UniTask, DOTween |
+| 주요 기술 | Photon PUN, Unity Input System, UniTask |
 | 지원 플랫폼 | Windows |
 | 플레이 영상 | [YouTube](https://www.youtube.com/watch?v=gvBp5dKf-1s) |
 | 실행 파일 | [Google Drive](https://drive.google.com/file/d/1AwyvXkEYygXMgfZHVrXq-GjrmRQxMoTE/view?usp=drive_link) |
@@ -38,11 +38,20 @@ Unity와 Photon PUN으로 만든 2인 협동 3D 멀티플레이 플랫폼 게임
 3. RPC와 상태 직렬화로 플레이어와 협동 콘텐츠의 상태를 상대 클라이언트와 맞춥니다.
 4. 아이템, 퍼즐, 이동 플랫폼, 차량처럼 두 플레이어가 함께 풀어야 하는 스테이지를 진행합니다.
 
-## 담당 범위
+## 팀 구성과 역할
 
-이 저장소에는 팀 전체의 C# 스크립트 111개가 들어 있습니다. 각 파일 머리말의 작성자 표기로 담당을 구분했고, 제 표기(`yws`, `YWS`, `유원석`)가 있는 파일은 29개입니다.
+프로그래머 4명이 아래처럼 나눠 맡았습니다. 이 문서는 그중 제가 맡은 부분만 다룹니다.
 
-### 직접 구현한 부분
+| 담당 | 영역 |
+| --- | --- |
+| **본인** | 플레이어(이동·입력·카메라·그래플링 훅), 아이템, 공통 매니저, 발사체 풀, 2인 협동 차량, 플랫폼 탑승 동기화 |
+| 팀원 A | Photon 접속·방·대기실, 스테이지 2 기믹 |
+| 팀원 B | 웨이포인트 플랫폼, 스테이지 1 퍼즐 미션 |
+| 팀원 C | UI, 트랩, 엔딩·크레딧 |
+
+저장소에는 팀 전체의 C# 스크립트 111개가 들어 있고, 그중 제가 작성한 파일은 29개입니다.
+
+### 내가 맡은 코드
 
 | 영역 | 파일 | 내용 |
 | --- | --- | --- |
@@ -55,25 +64,12 @@ Unity와 Photon PUN으로 만든 2인 협동 3D 멀티플레이 플랫폼 게임
 | 플랫폼 탑승 | [`PlatformAttach`](Script/Platform/PlatformAttach.cs) | 탑승한 플레이어와 플랫폼의 부모 관계를 RPC로 동기화 |
 | 인터페이스 | [`Script/Interface`](Script/Interface) (`IActivable`, `IChangeView`, `IDamageAble`, `IInput`, `IChangeCarSpeed`) | 기능 사이의 연결 지점 |
 
-[`Elevator_View`](Script/Scene/Stage02/Elevator_View.cs)는 팀원과 함께 작성했습니다.
-
-### 팀원이 구현한 부분
-
-아래 기능은 게임 흐름을 설명하려고 이 문서에 등장하지만 제 구현이 아닙니다.
-
-| 영역 | 위치 |
-| --- | --- |
-| Photon 접속·방·대기실 | [`Script/Photon Server`](Script/Photon%20Server) (`Connect`, `CreateAndJoin`, `Waiting_Room`) |
-| 스테이지 2 기믹, 첫 차량 컨트롤러 | [`Script/Scene/Stage02`](Script/Scene/Stage02) (`Car_Controller`, `Lever`, `Position_Switch` 등) |
-| 웨이포인트 플랫폼, 스테이지 1 퍼즐 미션 | [`WaypointMoving`](Script/Platform/WaypointMoving.cs), [`Script/Scene/Stage01`](Script/Scene/Stage01) |
-| UI, 트랩, 엔딩·크레딧 | [`Script/UI`](Script/UI), [`Script/Traps`](Script/Traps), [`Script/Scene/Ending`](Script/Scene/Ending) |
-
 ## 사용 기술
 
 - **Unity / C#:** MonoBehaviour 컴포넌트 구조입니다. 공통 기능은 인터페이스와 매니저로 분리했고, 스크립트는 `AloneOrTogether.asmdef` 어셈블리 하나로 관리합니다.
 - **Photon PUN:** `PhotonView`, RPC, `IPunObservable`로 플레이어 행동, 그래플링 상태, 차량과 플랫폼 상태를 동기화합니다.
 - **Unity Input System:** `P_Input`이 입력을 모아 상태로 바꾸고, 행동 로직은 그 상태만 읽습니다.
-- **UniTask / DOTween:** UniTask는 그래플링 이동과 사운드 반환처럼 시간이 걸리는 작업에 씁니다. DOTween은 팀원이 구현한 웨이포인트 플랫폼 이동에 쓰입니다.
+- **UniTask:** 그래플링 이동과 사운드 반환처럼 시간이 걸리는 작업에 씁니다.
 
 ## 클래스 구조 UML
 
@@ -89,9 +85,7 @@ Unity와 Photon PUN으로 만든 2인 협동 3D 멀티플레이 플랫폼 게임
 
 ## 기능 상세
 
-절 제목 옆에 담당 여부를 적었습니다.
-
-### 플레이어 이동·입력·카메라 (담당)
+### 플레이어 이동·입력·카메라
 
 로컬 플레이어의 이동, 시점, 점프, 상호작용 입력을 기능별 컴포넌트로 전달합니다.
 
@@ -102,7 +96,7 @@ Unity와 Photon PUN으로 만든 2인 협동 3D 멀티플레이 플랫폼 게임
 
 ![플레이어 이동 및 카메라](https://github.com/youwonsock/AOT_SourceCode/assets/46276141/628e45a4-5e3c-47d4-9773-8e81139389fc)
 
-### 그래플링 훅 (담당)
+### 그래플링 훅
 
 목표 지점으로 빠르게 이동하거나 로프에 매달려 스윙하는 액션입니다. 코드는 [`GrapplingHook.cs`](Script/Player/GrapplingHook.cs)에 있습니다.
 
@@ -116,7 +110,7 @@ Unity와 Photon PUN으로 만든 2인 협동 3D 멀티플레이 플랫폼 게임
 
 ![그래플링 훅 스윙](https://github.com/youwonsock/AOT_SourceCode/assets/46276141/2ce471ad-daf5-4fd0-b09b-686c64e3a057)
 
-### 아이템과 세이브 지점 (담당)
+### 아이템과 세이브 지점
 
 플레이어가 아이템을 얻어 쓰고, 진행 중에 리스폰 지점을 바꿀 수 있습니다.
 
@@ -129,7 +123,7 @@ Unity와 Photon PUN으로 만든 2인 협동 3D 멀티플레이 플랫폼 게임
 
 ![세이브 아이템](https://github.com/youwonsock/AOT_SourceCode/assets/46276141/f220a099-570c-4564-9bd3-0ae0ff54cee7)
 
-### 중앙 Update 관리 (담당)
+### 중앙 Update 관리
 
 여러 컴포넌트에 흩어진 Update 계열 호출을 한 진입점에서 부릅니다.
 
@@ -170,7 +164,7 @@ private void OnDisable()
 }
 ```
 
-### 발사체 오브젝트 풀 (담당)
+### 발사체 오브젝트 풀
 
 반복해서 생기고 사라지는 발사체를 다시 써서 생성 비용을 줄입니다.
 
@@ -218,7 +212,7 @@ public void ReturnProjectile(Projectile projectile, int projectileType)
 }
 ```
 
-### 2인 협동 차량 (담당)
+### 2인 협동 차량
 
 두 플레이어가 서로 다른 조작을 맡아야 움직이는 협동 콘텐츠입니다.
 
@@ -229,23 +223,14 @@ public void ReturnProjectile(Projectile projectile, int projectileType)
 
 ![2인 협동 차량](https://github.com/youwonsock/AOT_SourceCode/assets/46276141/4da816fa-c0e4-4141-a246-30be5f59335a)
 
-### 네트워크 이동 플랫폼 (팀원 구현 + 탑승 동기화 담당)
+### 플랫폼 탑승 동기화
 
-움직이는 발판과 그 위의 플레이어가 두 클라이언트에서 같은 위치 관계를 유지하게 합니다.
+움직이는 발판 위의 플레이어가 두 클라이언트에서 같은 위치 관계를 유지하게 합니다.
 
-- **팀원 구현:** [`WaypointMoving`](Script/Platform/WaypointMoving.cs)이 DOTween 웨이포인트로 이동 경로와 반복 방식을 정합니다. Master Client가 이동을 시작하고 `IPunObservable`로 활성 상태를 맞춥니다.
-- **담당:** [`PlatformAttach`](Script/Platform/PlatformAttach.cs)는 트리거로 움직이는 플랫폼에 플레이어가 올라타거나 내릴 때 부모 관계를 바꾸고, 그 변경을 RPC로 모든 클라이언트에 알립니다.
+- [`PlatformAttach`](Script/Platform/PlatformAttach.cs)는 트리거로 플레이어가 움직이는 플랫폼에 올라타거나 내릴 때 부모 관계를 바꿉니다.
+- 그 변경을 RPC로 모든 클라이언트에 알립니다.
 
 ![네트워크 이동 플랫폼](https://github.com/youwonsock/AOT_SourceCode/assets/46276141/2e155e7d-1078-4359-bef7-51b6a0dae4bb)
-
-### Photon 멀티플레이 진입 흐름 (팀원 구현)
-
-접속부터 게임 씬 진입까지의 흐름입니다. 제 코드가 이 흐름 위에서 동작하므로 참고용으로 남깁니다.
-
-- `Connect`가 Photon 서버 접속을 시작하고, `CreateAndJoin`이 방 생성과 입장을 처리합니다.
-- `Waiting_Room`이 참가자 상태와 게임 시작 조건을 관리합니다.
-
-<img src="Docs/Images/photon-multiplayer-flow-uml.svg" alt="Photon 멀티플레이 진입 흐름 시퀀스 UML" width="90%">
 
 ## 실행 및 저장소 안내
 
